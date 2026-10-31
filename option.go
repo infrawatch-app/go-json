@@ -104,3 +104,11 @@ func DecodeNoCopyString() DecodeOptionFunc {
 		opt.Flags |= decoder.NoCopyStringOption
 	}
 }
+
+// DecodeUseNumber decodes a number into an interface{} as a Number, as Decoder.UseNumber
+// does, for Unmarshal (no stream: the input is not copied into a buffer first).
+func DecodeUseNumber() DecodeOptionFunc {
+	return func(opt *DecodeOption) {
+		opt.Flags |= decoder.UseNumberOption
+	}
+}
