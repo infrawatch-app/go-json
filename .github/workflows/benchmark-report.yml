@@ -38,7 +38,7 @@ jobs:
       matrix:
         include:
           - arch: amd64
-            runner: ubuntu-latest
+            runner: platform
           - arch: arm64
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
@@ -70,7 +70,7 @@ jobs:
   render:
     name: Render
     needs: measure
-    runs-on: ubuntu-latest
+    runs-on: platform
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -97,7 +97,7 @@ jobs:
     name: Attest and deploy
     if: github.event_name != 'pull_request'
     needs: render
-    runs-on: ubuntu-latest
+    runs-on: platform-light
     permissions:
       contents: read
       id-token: write
